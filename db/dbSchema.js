@@ -35,22 +35,20 @@ const createTables = (req, res) => {
     FOREIGN KEY (question_id) REFERENCES questionTable(question_id) ON DELETE CASCADE
   )`;
 
-  dbConnection.query(user_table, (err, result) => {
-    if (err) return console.error("Error creating Users table:", err.message);
-    console.log("Users Table created successfully");
+  (async () => {
+    try {
+      await dbConnection.query(user_table);
+      console.log("Users Table created successfully");
 
-    dbConnection.query(question_table, (err, result) => {
-      if (err)
-        return console.error("Error creating Questions table:", err.message);
+      await dbConnection.query(question_table);
       console.log("Questions Table created successfully");
 
-      dbConnection.query(answer_table, (err, result) => {
-        if (err)
-          return console.error("Error creating Answers table:", err.message);
-        console.log("Answers Table created successfully");
-      });
-    });
-  });
+      await dbConnection.query(answer_table);
+      console.log("Answers Table created successfully");
+    } catch (err) {
+      console.error("Error creating tables:", err.message);
+    }
+  })();
   res.end("Evangadi Form Table is Successfully created");
 };
 
